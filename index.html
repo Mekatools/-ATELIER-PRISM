@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Prism — Living AI Chat & App Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="https://js.puter.com/v2/"></script>
+</head>
+<body>
+  <!-- Continuous 60fps Luminous Canvas Atmosphere -->
+  <canvas id="prism-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-aurora" aria-hidden="true"></div>
+
+  <div class="studio-shell" id="studio-shell">
+    <!-- Left Vertical Edge Rail (Breaks standard top-header skeleton) -->
+    <aside class="index-rail" aria-label="Studio Navigation">
+      <button type="button" class="prism-mark" id="home-reset-btn" title="New Session">
+        <span class="prism-gem" aria-hidden="true"></span>
+        <span class="sr-only">Atelier Prism Home</span>
+      </button>
+
+      <nav class="rail-nav">
+        <button type="button" class="rail-btn is-active" data-nav="studio" title="Workspace">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="3" width="8" height="18" rx="2.5"></rect>
+            <rect x="13" y="3" width="8" height="18" rx="2.5"></rect>
+          </svg>
+          <span>Studio</span>
+        </button>
+
+        <button type="button" class="rail-btn" id="open-gallery-btn" data-nav="gallery" title="Saved Creations">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7Z"></path>
+            <path d="M9 12h6M12 9v6"></path>
+          </svg>
+          <span>Sparks</span>
+        </button>
+
+        <button type="button" class="rail-btn" id="open-engine-btn" data-nav="engine" title="AI Engine & Keys">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.5"></circle>
+            <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
+          </svg>
+          <span>Engine</span>
+        </button>
+
+        <button type="button" class="rail-btn" id="quick-export-btn" title="Download Latest App">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 3v12m0 0-4-4m4 4 4-4"></path>
+            <path d="M4 17v1.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V17"></path>
+          </svg>
+          <span>Export</span>
+        </button>
+      </nav>
+
+      <div class="rail-status" id="engine-status-dot" title="AI Engine Ready">
+        <span class="pulse-core"></span>
+      </div>
+    </aside>
+
+    <!-- Main 55 / 45 Split Workspace -->
+    <main class="workspace-split" id="workspace-split">
+      <!-- LEFT 55%: Living Kinetic Stage & Live Lovable App Forge -->
+      <section class="forge-stage" id="forge-stage" aria-label="Live Creation Canvas">
+        <!-- Toolbar appears dynamically when a live app/UI is generated -->
+        <div class="forge-toolbar" id="forge-toolbar" hidden>
+          <div class="forge-meta">
+            <span class="live-badge"><span class="live-dot"></span>Live Build</span>
+            <strong id="artifact-title">Untitled Creation</strong>
+          </div>
+
+          <div class="revision-scrubber" title="Slide through built versions">
+            <label for="revision-range" class="scrubber-label" id="revision-label">v1 / 1</label>
+            <input type="range" id="revision-range" min="0" max="0" value="0" />
+          </div>
+
+          <div class="forge-controls">
+            <div class="segmented-pill" role="group" aria-label="View Mode">
+              <button type="button" class="seg-btn is-active" id="view-preview-btn">Preview</button>
+              <button type="button" class="seg-btn" id="view-code-btn">Code</button>
+            </div>
+
+            <div class="segmented-pill viewport-toggle" role="group" aria-label="Device Width">
+              <button type="button" class="seg-btn is-active" id="vp-desktop-btn" title="Desktop Width">Desk</button>
+              <button type="button" class="seg-btn" id="vp-mobile-btn" title="Mobile Width">Mob</button>
+            </div>
+
+            <button type="button" class="icon-chip" id="copy-code-btn" title="Copy Full HTML">Copy</button>
+            <button type="button" class="icon-chip accent-chip" id="download-html-btn" title="Download Standalone HTML">Save .html</button>
+          </div>
+        </div>
+
+        <!-- Arrival Stage: Edge-Anchored Title + Interactive Starter Sparks -->
+        <div class="stage-welcome" id="stage-welcome">
+          <div class="sparks-cluster" aria-label="Instant Starter Ideas">
+            <button
+              type="button"
+              class="spark-card spark-coral"
+              data-prompt="Build a tactile, glowing focus timer web app with ambient sound visualizer and session counter"
+            >
+              <span class="spark-tag">Build Live App</span>
+              <span class="spark-text">Tactile Focus Timer with Live Visualizer</span>
+            </button>
+
+            <button
+              type="button"
+              class="spark-card spark-cobalt"
+              data-prompt="Explain how black holes bend time using a vivid everyday analogy, plus 3 surprising facts"
+            >
+              <span class="spark-tag">Ask Anything</span>
+              <span class="spark-text">How do black holes actually bend time?</span>
+            </button>
+
+            <button
+              type="button"
+              class="spark-card spark-emerald"
+              data-prompt="Create an interactive expense & savings splitter calculator with sleek glass cards and real-time sliders"
+            >
+              <span class="spark-tag">Build Live UI</span>
+              <span class="spark-text">Interactive Savings Splitter with Sliders</span>
+            </button>
+          </div>
+
+          <div class="stage-anchor">
+            <p class="stage-kicker">Conversational Intelligence + Live App Forge</p>
+            <h1 class="stage-title">ATELIER PRISM</h1>
+          </div>
+        </div>
+
+        <!-- Live Sandbox Mount -->
+        <div class="preview-shell" id="preview-shell" hidden>
+          <div class="preview-frame-wrap" id="preview-frame-wrap">
+            <iframe
+              id="live-preview-frame"
+              title="Live Generated App Preview"
+              sandbox="allow-scripts allow-modals allow-forms"
+            ></iframe>
+          </div>
+          <pre class="live-code-view" id="live-code-view" hidden><code id="live-code-content"></code></pre>
+        </div>
+      </section>
+
+      <!-- RIGHT 45%: ChatGPT Dialogue Rail + Magnetic Prompt Dock -->
+      <section class="dialogue-rail" id="dialogue-rail" aria-label="AI Conversation">
+        <div class="dialogue-controls">
+          <div class="mode-switch" role="group" aria-label="Assistant Mode">
+            <button type="button" class="mode-pill is-active" data-mode="auto">Auto</button>
+            <button type="button" class="mode-pill" data-mode="chat">Chat</button>
+            <button type="button" class="mode-pill" data-mode="build">Build App</button>
+          </div>
+
+          <div class="model-picker-wrap">
+            <label for="model-select" class="sr-only">AI Model</label>
+            <select id="model-select" class="model-select" title="Choose AI Model">
+              <option value="puter:gpt-4o-mini">GPT-4o Mini (Free / Zero Key)</option>
+              <option value="puter:gpt-4o">GPT-4o (Free / Zero Key)</option>
+              <option value="puter:claude-3-5-sonnet">Claude 3.5 Sonnet (Zero Key)</option>
+              <option value="puter:gemini-2.0-flash">Gemini 2.0 Flash (Zero Key)</option>
+              <option value="puter:deepseek-chat">DeepSeek Chat (Zero Key)</option>
+              <option value="sandbox">Instant Built-In Brain (Offline)</option>
+            </select>
+          </div>
+
+          <button type="button" class="mobile-pane-btn" id="mobile-pane-toggle">Canvas</button>
+        </div>
+
+        <!-- Streaming Conversation Feed -->
+        <div class="chat-stream" id="chat-stream" role="log" aria-live="polite">
+          <article class="msg msg-assistant msg-intro">
+            <div class="msg-badge">Prism Brain</div>
+            <div class="msg-body">
+              <p>
+                Ask me anything like <strong>ChatGPT</strong>—or tell me to build an interactive website, tool, or dashboard like <strong>Lovable</strong> and watch it come alive on the canvas beside us.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Floating Magnetic Prompt Dock -->
+        <div class="prompt-dock-wrap">
+          <!-- Tone & Craft Compass Popover -->
+          <div class="compass-popover" id="compass-popover" hidden>
+            <div class="compass-head">
+              <strong>Tone &amp; Craft Compass</strong>
+              <span id="compass-readout">Balanced · Expressive</span>
+            </div>
+            <div class="compass-pad" id="compass-pad" role="application" aria-label="Drag to steer AI tone and craft">
+              <span class="axis-label axis-top">Rich &amp; Detailed</span>
+              <span class="axis-label axis-bottom">Minimal &amp; Crisp</span>
+              <span class="axis-label axis-left">Playful</span>
+              <span class="axis-label axis-right">Technical</span>
+              <div class="compass-crosshair"></div>
+              <button type="button" class="compass-knob" id="compass-knob" aria-label="Compass Handle"></button>
+            </div>
+          </div>
+
+          <form class="prompt-dock" id="prompt-form">
+            <textarea
+              id="prompt-input"
+              rows="1"
+              placeholder="Ask anything, or say 'Build a sleek weather dashboard'..."
+              aria-label="Message or app prompt"
+            ></textarea>
+
+            <div class="dock-actions">
+              <div class="dock-tools">
+                <button type="button" class="tool-btn" id="compass-toggle-btn" title="Tone & Craft Compass">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"></polygon>
+                  </svg>
+                  <span>Compass</span>
+                </button>
+
+                <button type="button" class="tool-btn" id="new-chat-btn" title="Clear Chat">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                    <path d="M12 5v14M5 12h14"></path>
+                  </svg>
+                  <span>New</span>
+                </button>
+              </div>
+
+              <button type="submit" class="send-btn" id="send-btn" title="Send Prompt">
+                <span class="send-label">Send</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"></path>
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Slide-Over Drawer: AI Engine & Optional Custom Key -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="studio-drawer" id="engine-drawer" hidden aria-label="AI Engine Settings">
+    <div class="drawer-header">
+      <h2>AI Engine &amp; Models</h2>
+      <button type="button" class="close-drawer-btn" data-close-drawer>&times;</button>
+    </div>
+    <div class="drawer-content">
+      <div class="engine-card">
+        <h3>1. Zero-Key Cloud Models (Puter.js)</h3>
+        <p>
+          Runs real GPT-4o, Claude 3.5 Sonnet, Gemini 2.0, and DeepSeek directly from your browser with zero developer API keys. On your first cloud prompt, Puter may open a quick free sign-in tab.
+        </p>
+        <div class="engine-row">
+          <span class="status-pill" id="puter-auth-status">Checking Puter...</span>
+          <button type="button" class="action-pill" id="puter-signin-btn">Connect Free Puter</button>
+        </div>
+      </div>
+
+      <div class="engine-card">
+        <h3>2. Optional Custom Key (Gemini / OpenRouter)</h3>
+        <p>
+          Want zero popups for your own sessions? Paste a free Google Gemini or OpenRouter key below (stored strictly in your browser’s local storage).
+        </p>
+        <label class="field-label" for="custom-provider">Provider</label>
+        <select id="custom-provider" class="drawer-input">
+          <option value="gemini">Google Gemini API</option>
+          <option value="openrouter">OpenRouter API</option>
+        </select>
+        <label class="field-label" for="custom-api-key">API Key (Optional)</label>
+        <input type="password" id="custom-api-key" class="drawer-input" placeholder="Paste key or leave blank..." />
+        <button type="button" class="action-pill primary-pill" id="save-key-btn">Save Locally</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Drawer: Saved Sparks & Builds -->
+  <aside class="studio-drawer" id="gallery-drawer" hidden aria-label="Saved Creations">
+    <div class="drawer-header">
+      <h2>Saved Builds</h2>
+      <button type="button" class="close-drawer-btn" data-close-drawer>&times;</button>
+    </div>
+    <div class="drawer-content" id="saved-builds-list">
+      <p class="empty-note">Your built apps will appear here automatically so you can reopen them anytime.</p>
+    </div>
+  </aside>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
